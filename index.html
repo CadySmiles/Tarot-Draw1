@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Custom Tarot Reading</title>
+  <title>M&R Tarot Reading</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: 'Georgia', serif;
-      background: radial-gradient(circle at top, #261829 0%, #120c14 100%);
-      color: #f4ece1;
+      background: radial-gradient(circle at top, #5c060c 0%, #2a0205 100%);
+      color: #f3d299;
       text-align: center;
       margin: 0;
       padding: 2rem 1rem 4rem;
       min-height: 100vh;
     }
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       letter-spacing: 2px;
-      color: #e6c78b;
+      color: #e5a95c;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
       margin-bottom: 0.5rem;
     }
     .subtitle {
-      color: #b8a99a;
+      color: #d6b27c;
       font-style: italic;
       margin-bottom: 1.5rem;
     }
@@ -35,37 +36,44 @@
       margin-bottom: 2rem;
     }
     button {
-      background: #6b2438;
-      color: #f4ece1;
-      border: 1px solid #a8546b;
+      background: linear-gradient(180deg, #69080f 0%, #3d0307 100%);
+      color: #f5d8a3;
+      border: 1px solid #c98b44;
       padding: 12px 20px;
       font-size: 0.95rem;
       font-family: inherit;
       border-radius: 6px;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
       transition: all 0.2s ease;
     }
     button:hover {
-      background: #8c314b;
+      background: linear-gradient(180deg, #850b14 0%, #52040a 100%);
+      border-color: #f5d8a3;
       transform: translateY(-1px);
     }
     button.secondary {
-      background: #2b2130;
-      border-color: #634d6e;
+      background: #2b0205;
+      border-color: #9e6b32;
     }
     button.secondary:hover {
-      background: #3d2f45;
+      background: #420408;
+      border-color: #f5d8a3;
     }
     label.toggle {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: #1f1724;
-      border: 1px solid #4a3952;
+      background: #2b0205;
+      border: 1px solid #9e6b32;
+      color: #f5d8a3;
       padding: 10px 14px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.9rem;
+    }
+    label.toggle input {
+      accent-color: #c98b44;
     }
     .spread {
       display: flex;
@@ -87,7 +95,7 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: #e6c78b;
+      color: #e5a95c;
       margin-bottom: 0.5rem;
       min-height: 1.2em;
     }
@@ -96,13 +104,13 @@
       aspect-ratio: 2 / 3;
       object-fit: cover;
       border-radius: 10px;
-      border: 2px solid #4a3542;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      border: 2px solid #9e6b32;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
       cursor: pointer;
       transition: transform 0.4s ease, border-color 0.3s ease;
     }
     .card-slot img:hover {
-      border-color: #e6c78b;
+      border-color: #f5d8a3;
     }
     .reversed {
       transform: rotate(180deg);
@@ -111,11 +119,12 @@
       margin-top: 0.75rem;
       font-weight: bold;
       font-size: 1rem;
+      color: #f5d8a3;
       line-height: 1.3;
     }
     .card-suit {
       font-size: 0.8rem;
-      color: #b8a99a;
+      color: #c99e63;
       margin-top: 0.2rem;
     }
   </style>
@@ -127,9 +136,9 @@
 
   <div class="controls">
     <button onclick="drawSpread(['Single Card'])">1-Card Draw</button>
+    <button onclick="drawSpread(['Option A', 'Option B'])">Option A / Option B</button>
     <button onclick="drawSpread(['Past', 'Present', 'Future'])">3-Card Spread</button>
     <button onclick="drawSpread(['Situation', 'Challenge', 'Guidance', 'Outcome'])">4-Card Spread</button>
-    <button onclick="drawSpread(['1. Present', '2. Challenge', '3. Past', '4. Future', '5. Conscious', '6. Subconscious', '7. Advice', '8. External', '9. Hopes/Fears', '10. Outcome'])">Celtic Cross (10)</button>
     <button class="secondary" onclick="revealAll()">Reveal All</button>
     <label class="toggle">
       <input type="checkbox" id="allowReversals" checked>

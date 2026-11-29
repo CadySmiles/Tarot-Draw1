@@ -1,0 +1,551 @@
+{
+  "cardBack": "Tarot/Maroon-Back.jpg",
+  "cards": [
+    {
+      "name": "00 The Asset",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/00 The Asset.jpg",
+      "upright": "Take a leap of faith into an unfamiliar role and step across the threshold with an open mind.",
+      "reversed": "Hold back from reckless leaps or signing on without reading the fine print first."
+    },
+    {
+      "name": "01 The Contract",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/01 The Contract.jpg",
+      "upright": "Use your focus, persuasion, and resourcefulness to turn terms and ideas into binding reality.",
+      "reversed": "Watch out for hidden clauses, manipulation, or scattered energy undermining your leverage."
+    },
+    {
+      "name": "02 The Beautician",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/02 The Beautician.jpg",
+      "upright": "Trust your intuition and look beneath surface polish to see the hidden truths taking shape.",
+      "reversed": "Stop hiding behind cosmetic appearances or ignoring the inner voice telling you what is real."
+    },
+    {
+      "name": "03 The Mistress",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/03 The Mistress.jpg",
+      "upright": "Nurture steady growth, sensual confidence, and disciplined poise under attentive guidance.",
+      "reversed": "Address creative blocks, self-neglect, or over-dependence on someone else's approval."
+    },
+    {
+      "name": "04 The Master",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/04 The Master.jpg",
+      "upright": "Build clear structure, firm boundaries, and reliable order through steady authority.",
+      "reversed": "Let go of rigid micromanagement, stubborn pride, or heavy-handed control."
+    },
+    {
+      "name": "05 The CEO",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/05 The CEO.jpg",
+      "upright": "Draw wisdom from established protocol, institutional traditions, and experienced leadership.",
+      "reversed": "Question outdated corporate dogma and decide which rules truly serve your growth."
+    },
+    {
+      "name": "06 The Dorms",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/06 The Dorms.jpg",
+      "upright": "Navigate close quarters, shared chemistry, and meaningful choices guided by genuine connection.",
+      "reversed": "Resolve friction, misaligned expectations, or tangled loyalties with those around you."
+    },
+    {
+      "name": "07 The Heels",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/07 The Heels.jpg",
+      "upright": "Keep your balance and move forward with poise, willpower, and determination to claim victory.",
+      "reversed": "Slow down and regain your footing when rushed steps or forced confidence throw you off stride."
+    },
+    {
+      "name": "08 Belt Vibes",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/08 Belt Vibes.jpg",
+      "upright": "Maintain steady composure, patience, and self-control even when constant stimulation and edging test your limits.",
+      "reversed": "Let frustration, raw insecurity, or a short temper get the better of you when the pressure builds."
+    },
+    {
+      "name": "09 Therapy",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/9 Therapy.jpg",
+      "upright": "Step back from the noise for quiet introspection, honest self-examination, and inner clarity.",
+      "reversed": "Step out of excessive isolation or over-analysis and reconnect with the world around you."
+    },
+    {
+      "name": "10 Inspections",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/10 Inspections.jpg",
+      "upright": "Accept shifting cycles, sudden evaluations, and turning points where preparation meets luck.",
+      "reversed": "Navigate unexpected scrutiny, delays, or resistance when circumstances turn against your plan."
+    },
+    {
+      "name": "11 Lilypops",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/11 Lilypops.jpg",
+      "upright": "Weigh cause and effect fairly—every reward has a price, and every action brings a measured return.",
+      "reversed": "Spot an unfair exchange, sweet-coated distraction, or avoided accountability before you indulge."
+    },
+    {
+      "name": "12 Submission",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/12 Submission.jpg",
+      "upright": "Pause your resistance and surrender control for a moment to gain a completely new perspective.",
+      "reversed": "Break free from needless stalling, martyrdom, or clinging to a fight that goes nowhere."
+    },
+    {
+      "name": "13 Feminization",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/13 Feminization.jpg",
+      "upright": "Close out an old identity and allow deep, irreversible transformation to make room for rebirth.",
+      "reversed": "Stop clinging to outdated habits and let an overdue personal evolution take its course."
+    },
+    {
+      "name": "14 Conditioning",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/14 Conditioning.jpg",
+      "upright": "Find harmony, moderation, and steady progress by blending discipline with patience over time.",
+      "reversed": "Restore balance where excess, impatience, or all-or-nothing extremes have thrown you off course."
+    },
+    {
+      "name": "15 The Paddle",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/15 The Paddle.jpg",
+      "upright": "Confront raw temptation, intense attachments, and the shadow impulses that keep you bound.",
+      "reversed": "Break free from toxic loops, fear of punishment, or self-imposed limits holding you back."
+    },
+    {
+      "name": "16 The Corporation",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/16 The Corporation.jpg",
+      "upright": "Prepare for a sudden structural shake-up that topples shaky assumptions and reveals the truth.",
+      "reversed": "Release stubborn resistance to an unavoidable upheaval or internal restructuring."
+    },
+    {
+      "name": "17 Live Streams",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/17 Live Streams.jpg",
+      "upright": "Hold onto hope, authenticity, and quiet inspiration even while standing under a bright spotlight.",
+      "reversed": "Rebuild lost confidence and self-trust when outside scrutiny or discouragement dims your spark."
+    },
+    {
+      "name": "18 The Mirror",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/18 The Mirror.jpg",
+      "upright": "Look closely through illusion, uncertainty, and shifting reflections using your deepest intuition.",
+      "reversed": "Clear away anxiety, self-deception, and distorted perceptions to see yourself clearly."
+    },
+    {
+      "name": "19 The Sissy",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/19 The Sissy.jpg",
+      "upright": "Embrace warmth, playful confidence, clarity, and the joy of stepping fully into the light.",
+      "reversed": "Reconnect with your natural spark when burnout, self-consciousness, or pessimism clouds your mood."
+    },
+    {
+      "name": "20 The Sponsor",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/20 The Sponsor.jpg",
+      "upright": "Answer a decisive wake-up call for reckoning, renewal, and stepping up to a higher standard.",
+      "reversed": "Let go of harsh self-judgment or fear of evaluation so you can answer the call to move forward."
+    },
+    {
+      "name": "21 Acceptance",
+      "suit": "Major Arcana",
+      "image": "Tarot/Major/21 Acceptance.jpg",
+      "upright": "Celebrate wholeness, integration, and the peace of completing a major transformative cycle.",
+      "reversed": "Tie up remaining loose ends and make peace with where you are so you can close this chapter."
+    },
+    {
+      "name": "Ace of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Crimson velvet ace of crops.jpg",
+      "upright": "Seize a sharp breakthrough of mental clarity, direct truth, and decisive new ideas.",
+      "reversed": "Clear away brain fog, confusion, and miscommunication before making your next move."
+    },
+    {
+      "name": "Two of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Two of Crops Card-2.jpg",
+      "upright": "Face a tense stalemate where you must weigh two competing options with clear eyes.",
+      "reversed": "Break free from indecision, overwhelm, or avoiding an obvious truth right in front of you."
+    },
+    {
+      "name": "Three of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Three of Crops on Crimson Velvet-3.jpg",
+      "upright": "Process heartbreak, sharp disappointment, and painful emotional truths honestly.",
+      "reversed": "Begin healing from sorrow, practicing forgiveness, and releasing lingering sting."
+    },
+    {
+      "name": "Four of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Four of Crops-1.jpg",
+      "upright": "Step back from the floor to rest, recover, and recharge your mind in quiet stillness.",
+      "reversed": "Avoid burnout by refusing to push through exhaustion without taking a proper break."
+    },
+    {
+      "name": "Five of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Five of Crops-4.jpg",
+      "upright": "Recognize a hollow victory where winning a clash costs peace, goodwill, or trust.",
+      "reversed": "Move past lingering resentment and choose reconciliation over keeping score."
+    },
+    {
+      "name": "Six of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Silver Art Deco Six of Crops-8.jpg",
+      "upright": "Transition steadily away from turbulent drama toward calmer, more predictable waters.",
+      "reversed": "Let go of old baggage that keeps pulling you back into rough waters."
+    },
+    {
+      "name": "Seven of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Seven of Crops-5.jpg",
+      "upright": "Watch for quiet strategy, secrecy, or someone trying to slip past the rules unnoticed.",
+      "reversed": "Come clean, drop deceptive habits, or rethink a flawed plan before it backfires."
+    },
+    {
+      "name": "Eight of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Eight of Crops Card-6.jpg",
+      "upright": "Realize that fear and limiting beliefs are trapping you far more than actual restraints.",
+      "reversed": "Reclaim your agency and step out of self-imposed mental restrictions."
+    },
+    {
+      "name": "Nine of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Nine of Crops Art Deco Card-7.jpg",
+      "upright": "Confront late-night anxiety, overthinking, and worries magnified in the dark.",
+      "reversed": "Find relief as overwhelming dread and catastrophic thinking begin to fade."
+    },
+    {
+      "name": "Ten of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Radial Implement Fan.jpg",
+      "upright": "Accept a painful ending or rock-bottom moment so a clean slate can finally begin.",
+      "reversed": "Slowly recover from a harsh setback and resist repeating patterns that hurt."
+    },
+    {
+      "name": "Page of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Page of Crops with Braided Harvest.jpg",
+      "upright": "Stay curious, ask sharp questions, and keep your eyes open for new information.",
+      "reversed": "Guard against idle gossip, scattered thoughts, and speaking before you think."
+    },
+    {
+      "name": "Knight of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Knight of Crops_ Three-Quarter Back View.jpg",
+      "upright": "Charge forward swiftly with bold ambition, sharp focus, and direct action.",
+      "reversed": "Slow down to avoid reckless haste, blunt missteps, or burning out too fast."
+    },
+    {
+      "name": "Queen of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Art Deco Queen of Crops Card.jpg",
+      "upright": "Lead with crisp intellect, clear boundaries, and unbiased honesty.",
+      "reversed": "Soften overly cold, cynical, or harsh judgment toward yourself and others."
+    },
+    {
+      "name": "King of Crops",
+      "suit": "Crops (Swords)",
+      "image": "Tarot/Crops/Crimson Executive King of Crops.jpg",
+      "upright": "Use executive logic, authority, and fair-minded judgment to make sound decisions.",
+      "reversed": "Avoid misusing sharp intellect to manipulate, micromanage, or act ruthlessly."
+    },
+    {
+      "name": "Ace of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Amethyst Ace of Keys-4.jpg",
+      "upright": "Grab a spark of fresh inspiration, unlocked potential, and bold creative energy.",
+      "reversed": "Clear away creative blocks, delays, and lack of direction before turning the lock."
+    },
+    {
+      "name": "Two of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Two of Keys-8.jpg",
+      "upright": "Plan your next bold move and look beyond familiar doors into wider territory.",
+      "reversed": "Overcome fear of the unknown or hesitant planning that keeps you standing still."
+    },
+    {
+      "name": "Three of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Three of Keys_ Heart, Amethyst, Daisy-6.jpg",
+      "upright": "Watch your early efforts expand as promising new doors open on the horizon.",
+      "reversed": "Reassess frustrating delays, setbacks, or playing your ambitions too small."
+    },
+    {
+      "name": "Four of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Four of Keys-3.jpg",
+      "upright": "Celebrate a joyful milestone, welcome stability, and a true sense of belonging.",
+      "reversed": "Address minor tension, unsettled plans, or feeling disconnected from your circle."
+    },
+    {
+      "name": "Five of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Five of Keys-7.jpg",
+      "upright": "Navigate spirited competition, clashing egos, and scattered energy constructively.",
+      "reversed": "Step back from pointless friction, inner tension, or unresolved disagreements."
+    },
+    {
+      "name": "Six of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Six of Keys-5.jpg",
+      "upright": "Enjoy hard-earned victory, public recognition, and well-deserved confidence.",
+      "reversed": "Recover from bruised pride, overlooked effort, or self-doubt after a setback."
+    },
+    {
+      "name": "Seven of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Seven of Keys_ Ornate Keys on Velvet-2.jpg",
+      "upright": "Stand your ground and defend your hard-won position against incoming challenges.",
+      "reversed": "Avoid giving up too easily or exhausting yourself fighting every minor battle."
+    },
+    {
+      "name": "Eight of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Eight Silver Keys on a Hoop-9.jpg",
+      "upright": "Ride a wave of rapid momentum, swift news, and fast-moving progress.",
+      "reversed": "Slow down to untangle miscommunication, delays, or scattered priorities."
+    },
+    {
+      "name": "Nine of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Nine of Keys with Amethyst.jpg",
+      "upright": "Draw on your resilience to push through the final stretch despite fatigue.",
+      "reversed": "Drop defensive guardedness and recognize when stubbornness is draining you."
+    },
+    {
+      "name": "Ten of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Violet Queens Ten Keys.jpg",
+      "upright": "Acknowledge heavy responsibilities and delegate before overload leads to burnout.",
+      "reversed": "Put down unnecessary burdens and stop trying to carry every key yourself."
+    },
+    {
+      "name": "Page of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Page of Keys in Violet Parlor.jpg",
+      "upright": "Explore exciting new ideas with enthusiasm, curiosity, and a playful spirit.",
+      "reversed": "Focus scattered energy, impatience, or half-finished creative impulses."
+    },
+    {
+      "name": "Knight of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/The Knights Locked Cabinet.jpg",
+      "upright": "Chase your passions with fearless energy, charm, and decisive action.",
+      "reversed": "Curb impulsiveness, restlessness, and unlocking doors without a follow-through plan."
+    },
+    {
+      "name": "Queen of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/Queen of Keys with Amethyst Key.jpg",
+      "upright": "Radiate warmth, magnetism, confidence, and fearless independence.",
+      "reversed": "Reclaim dimmed self-esteem or cool down jealousy and demanding behavior."
+    },
+    {
+      "name": "King of Keys",
+      "suit": "Keys (Wands)",
+      "image": "Tarot/Keys/King of Keys Turns the Brass Lock.jpg",
+      "upright": "Lead with bold vision, charisma, and decisive entrepreneurial command.",
+      "reversed": "Temper arrogance, impulsiveness, or heavy-handed leadership."
+    },
+    {
+      "name": "Ace of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Ace Card with Inverted A.jpg",
+      "upright": "Seize a promising new seed of material, career, or personal opportunity.",
+      "reversed": "Watch for missed chances, poor planning, or delays in tangible progress."
+    },
+    {
+      "name": "Two of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Two of Panties_ Emerald Elegance.jpg",
+      "upright": "Juggle competing priorities, schedules, and resources with adaptable grace.",
+      "reversed": "Drop unnecessary commitments before overextension throws you off balance."
+    },
+    {
+      "name": "Three of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Three of Panties Tarot Card.jpg",
+      "upright": "Build lasting quality through teamwork, shared skills, and attentive craft.",
+      "reversed": "Resolve miscommunication, uneven effort, or friction within a group project."
+    },
+    {
+      "name": "Four of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Four of Panties Card.jpg",
+      "upright": "Hold securely to your resources, boundaries, and hard-earned stability.",
+      "reversed": "Loosen a fearful grip on control or possessions so healthy flow can return."
+    },
+    {
+      "name": "Five of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Five of Panties Tarot Card.jpg",
+      "upright": "Weather scarcity or feeling left out in the cold by reaching out for support.",
+      "reversed": "Recover from lean times, rebuild stability, and welcome help back in."
+    },
+    {
+      "name": "Six of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Six of Panties_ Emerald Elegance.jpg",
+      "upright": "Practice generous giving, fair exchange, and balanced mutual support.",
+      "reversed": "Watch out for one-sided favors, hidden strings attached, or unpaid debts."
+    },
+    {
+      "name": "Seven of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Seven of Panties Emerald Card.jpg",
+      "upright": "Pause patiently to evaluate your long-term progress and tend what you have grown.",
+      "reversed": "Reassess wasted effort, impatience, or routines yielding little return."
+    },
+    {
+      "name": "Eight of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Eight of Panties with inverted lower eight-2.jpg",
+      "upright": "Dedicate yourself to focused practice, skill-building, and steady refinement.",
+      "reversed": "Guard against perfectionism, cut corners, or repetitive busywork."
+    },
+    {
+      "name": "Nine of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Nine of Panties with Inverted Six-3.jpg",
+      "upright": "Enjoy self-sufficient luxury, poised independence, and earned comfort.",
+      "reversed": "Check overindulgence, dependency, or tying your self-worth solely to appearances."
+    },
+    {
+      "name": "Ten of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Ten of Panties card-1.jpg",
+      "upright": "Celebrate lasting abundance, chosen family legacy, and rock-solid security.",
+      "reversed": "Address disputes over resources, unstable foundations, or short-sighted risks."
+    },
+    {
+      "name": "Page of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Art Deco Page of Panties-1.jpg",
+      "upright": "Approach new skills, training, or practical goals with grounded curiosity.",
+      "reversed": "Overcome procrastination, lack of focus, or short-term thinking in your plans."
+    },
+    {
+      "name": "Knight of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Art Deco Knight Card-2.jpg",
+      "upright": "Move steadily toward your goals with patience, reliability, and strong routine.",
+      "reversed": "Shake off stubbornness, boredom, or getting stuck in a rigid rut."
+    },
+    {
+      "name": "Queen of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/Emerald Court Queen Card.jpg",
+      "upright": "Nurture practical abundance, cozy stability, and down-to-earth care.",
+      "reversed": "Rebalance self-care when overwork or smothering others drains your energy."
+    },
+    {
+      "name": "King of Panties",
+      "suit": "Panties (Pentacles)",
+      "image": "Tarot/Panties/King of Panties with Silver Emblem.jpg",
+      "upright": "Lead with material mastery, steady discipline, and dependable prosperity.",
+      "reversed": "Curb greed, stubborn materialism, or neglecting personal life for status."
+    },
+    {
+      "name": "Ace of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Ace of Bowls with Twin Medallions-5.jpg",
+      "upright": "Open your heart to new affection, emotional renewal, and overflowing compassion.",
+      "reversed": "Heal emotional blocks, repressed feelings, or emptiness before pouring into others."
+    },
+    {
+      "name": "Two of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Two of Bowls.jpg",
+      "upright": "Celebrate mutual attraction, balanced partnership, and genuine emotional connection.",
+      "reversed": "Address disharmony, miscommunication, or an imbalance of give-and-take."
+    },
+    {
+      "name": "Three of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Three of Bowls in a Sudsy Sink.jpg",
+      "upright": "Enjoy friendship, shared laughter, sisterhood support, and lively celebration.",
+      "reversed": "Guard against gossip, overindulgence, or feeling left out of the circle."
+    },
+    {
+      "name": "Four of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Four of Bowls at the Sink.jpg",
+      "upright": "Notice where apathy or daydreaming makes you overlook a good offer right in front of you.",
+      "reversed": "Shake off stagnation, awaken to fresh possibilities, and engage with life again."
+    },
+    {
+      "name": "Five of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Five of Bowls, blue and silver.jpg",
+      "upright": "Mourn what was spilled, then turn around to see the emotional support still standing.",
+      "reversed": "Accept grief, forgive yourself, and move forward from lingering regret."
+    },
+    {
+      "name": "Six of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Cobalt Six of Bowls Card-6.jpg",
+      "upright": "Reconnect with sweet nostalgia, fond memories, and simple, genuine kindness.",
+      "reversed": "Stop living in the past and release idealized memories holding you back."
+    },
+    {
+      "name": "Seven of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Seven of Bowls with cobalt medallions-3.jpg",
+      "upright": "Sort through tempting illusions, daydreams, and scattered choices to find what is real.",
+      "reversed": "Cut through fantasy, make a grounded decision, and face reality clearly."
+    },
+    {
+      "name": "Eight of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Eight of Bowls Tarot Card-1.jpg",
+      "upright": "Walk away from something emotionally unfulfilling to search for deeper meaning.",
+      "reversed": "Stop drifting aimlessly or staying out of fear when you know it is time to move on."
+    },
+    {
+      "name": "Nine of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Silver Nine and Cobalt Medallions-2.jpg",
+      "upright": "Savor emotional fulfillment, gratitude, and a well-earned wish coming true.",
+      "reversed": "Look beyond surface indulgence or smugness to find genuine inner satisfaction."
+    },
+    {
+      "name": "Ten of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Cobalt Ten of Bowls card-4.jpg",
+      "upright": "Bask in lasting happiness, emotional harmony, and loving chosen-family bonds.",
+      "reversed": "Mend broken communication, unrealistic expectations, or tension at home."
+    },
+    {
+      "name": "Page of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Page of Bowls_ M&R Maid Fantasy.jpg",
+      "upright": "Welcome sweet emotional messages, gentle curiosity, and creative inspiration.",
+      "reversed": "Guard against emotional immaturity, moodiness, or escaping into daydreams."
+    },
+    {
+      "name": "Knight of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Powder blue Knight of Bowls.jpg",
+      "upright": "Follow your heart with romantic charm, idealism, and graceful devotion.",
+      "reversed": "Watch out for mood swings, unrealistic promises, or sweeping issues under the rug."
+    },
+    {
+      "name": "Queen of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/Queen of Bowls_ M&R Executive Elegance.jpg",
+      "upright": "Lead with deep empathy, calm intuition, and nurturing emotional wisdom.",
+      "reversed": "Set healthy boundaries so sensitivity does not turn into overwhelm or codependency."
+    },
+    {
+      "name": "King of Bowls",
+      "suit": "Bowls (Cups)",
+      "image": "Tarot/Bowls/King of Bowls_ Blue Authority.jpg",
+      "upright": "Balance deep feelings with emotional maturity, diplomacy, and calm poise.",
+      "reversed": "Address emotional manipulation, coldness, or bottled-up feelings spilling over."
+    }
+  ]
+}

@@ -12,7 +12,7 @@
       color: #f3d299;
       text-align: center;
       margin: 0;
-      padding: 1.5rem 1rem 2.5rem;
+      padding: 1.5rem 1rem 3rem;
       min-height: 100vh;
     }
     h1 {
@@ -47,16 +47,20 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
       transition: all 0.2s ease;
     }
-    button:hover {
+    button:hover:not(:disabled) {
       background: linear-gradient(180deg, #850b14 0%, #52040a 100%);
       border-color: #f5d8a3;
       transform: translateY(-1px);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
     button.secondary {
       background: #2b0205;
       border-color: #9e6b32;
     }
-    button.secondary:hover, button.secondary.active {
+    button.secondary:hover:not(:disabled), button.secondary.active {
       background: #420408;
       border-color: #f5d8a3;
     }
@@ -76,6 +80,19 @@
       accent-color: #c98b44;
     }
 
+    /* Status / Error Banner */
+    .status-banner {
+      max-width: 700px;
+      margin: 1rem auto;
+      padding: 1rem 1.25rem;
+      background: rgba(43, 2, 5, 0.9);
+      border: 1px solid #c98b44;
+      border-radius: 8px;
+      color: #f5d8a3;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
     /* Spread View */
     .spread {
       display: flex;
@@ -86,6 +103,7 @@
       max-width: 1200px;
       margin-left: auto;
       margin-right: auto;
+      align-items: flex-start;
     }
     .card-slot {
       width: 230px;
@@ -129,16 +147,19 @@
       color: #c99e63;
       margin-top: 0.2rem;
     }
-    .card-description {
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      color: #f3d299;
-      line-height: 1.4;
-      background: rgba(43, 2, 5, 0.65);
+    .card-desc {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      color: #ebd1a7;
+      line-height: 1.45;
+      background: rgba(43, 2, 5, 0.75);
       border: 1px solid rgba(158, 107, 50, 0.45);
       border-radius: 6px;
-      padding: 0.55rem 0.65rem;
+      padding: 0.6rem 0.75rem;
       display: none;
+    }
+    .card-desc.visible {
+      display: block;
     }
 
     /* View the Deck (All 78 Cards on One Screen) */
@@ -217,24 +238,27 @@
       overflow-y: auto;
     }
     .modal-card img {
-      width: 72%;
+      width: 210px;
       aspect-ratio: 2 / 3;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid #9e6b32;
     }
     .modal-meanings {
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
       text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.4;
-      background: rgba(20, 1, 3, 0.6);
-      border: 1px solid rgba(158, 107, 50, 0.4);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: rgba(20, 1, 3, 0.65);
+      border: 1px solid rgba(158, 107, 50, 0.5);
       border-radius: 8px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.75rem 0.9rem;
     }
     .modal-meanings p {
-      margin: 0.35rem 0;
+      margin: 0 0 0.55rem;
+    }
+    .modal-meanings p:last-child {
+      margin-bottom: 0;
     }
     .modal-meanings strong {
       color: #e5a95c;
@@ -264,17 +288,19 @@
   <div class="subtitle">Shuffle the deck, draw your spread, and click each card to reveal</div>
 
   <div class="controls">
-    <button onclick="drawSpread(['Single Card'])">1-Card Draw</button>
-    <button onclick="drawSpread(['Option A', 'Option B'])">Option A / Option B</button>
-    <button onclick="drawSpread(['Past', 'Present', 'Future'])">3-Card Spread</button>
-    <button onclick="drawSpread(['Situation', 'Challenge', 'Guidance', 'Outcome'])">4-Card Spread</button>
-    <button class="secondary" id="revealAllBtn" onclick="revealAll()">Reveal All</button>
-    <button class="secondary" id="viewDeckBtn" onclick="toggleDeckView()">View the Deck</button>
+    <button class="draw-btn" onclick="drawSpread(['Single Card'])" disabled>1-Card Draw</button>
+    <button class="draw-btn" onclick="drawSpread(['Option A', 'Option B'])" disabled>Option A / Option B</button>
+    <button class="draw-btn" onclick="drawSpread(['Past', 'Present', 'Future'])" disabled>3-Card Spread</button>
+    <button class="draw-btn" onclick="drawSpread(['Situation', 'Challenge', 'Guidance', 'Outcome'])" disabled>4-Card Spread</button>
+    <button class="secondary" id="revealAllBtn" onclick="revealAll()" disabled>Reveal All</button>
+    <button class="secondary" id="viewDeckBtn" onclick="toggleDeckView()" disabled>View the Deck</button>
     <label class="toggle" id="reversalsToggle">
       <input type="checkbox" id="allowReversals" checked>
       Allow Reversals
     </label>
   </div>
+
+  <div class="status-banner" id="statusBanner">Loading deck from <code>deck.json</code>...</div>
 
   <div class="spread" id="spread"></div>
 
@@ -297,567 +323,36 @@
   </div>
 
   <script>
-    const cardBack = "Tarot/Maroon-Back.jpg";
-
-    const deck = [
-      // MAJOR ARCANA (22)
-      {
-        name: "00 The Asset",
-        suit: "Major Arcana",
-        image: "Tarot/Major/00 The Asset.jpg",
-        upright: "Take a leap of faith into a fresh beginning.",
-        reversed: "Hold back from reckless risks or poor planning."
-      },
-      {
-        name: "01 The Contract",
-        suit: "Major Arcana",
-        image: "Tarot/Major/01 The Contract.jpg",
-        upright: "Use your skills and focus to turn ideas into reality.",
-        reversed: "Watch out for scattered energy, self-doubt, or manipulation."
-      },
-      {
-        name: "02 The Beautician",
-        suit: "Major Arcana",
-        image: "Tarot/Major/02 The Beautician.jpg",
-        upright: "Trust your intuition and pay attention to hidden truths.",
-        reversed: "Stop ignoring your intuition or hiding behind secrets."
-      },
-      {
-        name: "03 The Mistress",
-        suit: "Major Arcana",
-        image: "Tarot/Major/03 The Mistress.jpg",
-        upright: "Nurture growth, creativity, and abundance.",
-        reversed: "Address creative blocks, neglect, or over-dependence on others."
-      },
-      {
-        name: "04 The Master",
-        suit: "Major Arcana",
-        image: "Tarot/Major/04 The Master.jpg",
-        upright: "Build structure, stability, and firm boundaries.",
-        reversed: "Let go of rigid control, stubbornness, or misuse of power."
-      },
-      {
-        name: "05 The CEO",
-        suit: "Major Arcana",
-        image: "Tarot/Major/05 The CEO.jpg",
-        upright: "Seek wisdom from tradition, mentors, or established systems.",
-        reversed: "Question outdated rules and follow your own path."
-      },
-      {
-        name: "06 The Dorms",
-        suit: "Major Arcana",
-        image: "Tarot/Major/06 The Dorms.jpg",
-        upright: "Make a meaningful choice guided by love and core values.",
-        reversed: "Resolve inner conflict, misalignment, or disharmony in a choice."
-      },
-      {
-        name: "07 The Heels",
-        suit: "Major Arcana",
-        image: "Tarot/Major/07 The Heels.jpg",
-        upright: "Push forward with willpower and focus to claim victory.",
-        reversed: "Regain direction when scattered energy or forcefulness stalls progress."
-      },
-      {
-        name: "08 Belt Vibes",
-        suit: "Major Arcana",
-        image: "Tarot/Major/08 Belt Vibes.jpg",
-        upright: "Lead with gentle courage, patience, and self-control.",
-        reversed: "Overcome self-doubt, raw insecurity, or a short temper."
-      },
-      {
-        name: "09 Therapy",
-        suit: "Major Arcana",
-        image: "Tarot/Major/9 Therapy.jpg",
-        upright: "Step back for quiet reflection and inner wisdom.",
-        reversed: "Step out of excessive isolation and reconnect with the world."
-      },
-      {
-        name: "10 Inspections",
-        suit: "Major Arcana",
-        image: "Tarot/Major/10 Inspections.jpg",
-        upright: "Accept shifting cycles, luck, and turning points.",
-        reversed: "Navigate unexpected setbacks or resistance to necessary change."
-      },
-      {
-        name: "11 Lilypops",
-        suit: "Major Arcana",
-        image: "Tarot/Major/11 Lilypops.jpg",
-        upright: "Seek fairness, truth, and accountability for your actions.",
-        reversed: "Own up to dishonesty, unfairness, or avoided consequences."
-      },
-      {
-        name: "12 Submission",
-        suit: "Major Arcana",
-        image: "Tarot/Major/12 Submission.jpg",
-        upright: "Pause and let go to gain a fresh perspective.",
-        reversed: "Break free from stalling, martyrdom, or pointless resistance."
-      },
-      {
-        name: "13 Feminization",
-        suit: "Major Arcana",
-        image: "Tarot/Major/13 Feminization.jpg",
-        upright: "Close one chapter to make room for transformation and rebirth.",
-        reversed: "Stop clinging to the past and let overdue change happen."
-      },
-      {
-        name: "14 Conditioning",
-        suit: "Major Arcana",
-        image: "Tarot/Major/14 Conditioning.jpg",
-        upright: "Find balance, moderation, and healing through blending opposites.",
-        reversed: "Restore balance where excess, impatience, or extremes have taken over."
-      },
-      {
-        name: "15 The Paddle",
-        suit: "Major Arcana",
-        image: "Tarot/Major/15 The Paddle.jpg",
-        upright: "Spot unhealthy attachments, temptation, or self-imposed limits.",
-        reversed: "Break free from toxic habits, fear, or limiting beliefs."
-      },
-      {
-        name: "16 The Corporation",
-        suit: "Major Arcana",
-        image: "Tarot/Major/16 The Corporation.jpg",
-        upright: "Expect sudden upheaval that clears away shaky foundations.",
-        reversed: "Release resistance to an unavoidable shake-up or internal breakdown."
-      },
-      {
-        name: "17 Live Streams",
-        suit: "Major Arcana",
-        image: "Tarot/Major/17 Live Streams.jpg",
-        upright: "Hold onto hope, healing, and guidance after a storm.",
-        reversed: "Rebuild lost faith, hope, and confidence after discouragement."
-      },
-      {
-        name: "18 The Mirror",
-        suit: "Major Arcana",
-        image: "Tarot/Major/18 The Mirror.jpg",
-        upright: "Navigate uncertainty, dreams, and illusions using intuition.",
-        reversed: "Clear away confusion, anxiety, and self-deception to see clearly."
-      },
-      {
-        name: "19 The Sissy",
-        suit: "Major Arcana",
-        image: "Tarot/Major/19 The Sissy.jpg",
-        upright: "Enjoy warmth, clarity, joy, and earned success.",
-        reversed: "Reconnect with joy that feels dimmed by pessimism or burnout."
-      },
-      {
-        name: "20 The Sponsor",
-        suit: "Major Arcana",
-        image: "Tarot/Major/20 The Sponsor.jpg",
-        upright: "Answer a wake-up call for renewal, reckoning, and growth.",
-        reversed: "Let go of harsh self-criticism and answer the call to move forward."
-      },
-      {
-        name: "21 Acceptance",
-        suit: "Major Arcana",
-        image: "Tarot/Major/21 Acceptance.jpg",
-        upright: "Celebrate completion, wholeness, and a major milestone.",
-        reversed: "Tie up loose ends so you can finally close a chapter."
-      },
-
-      // CROPS - SWORDS (14)
-      {
-        name: "Ace of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Crimson velvet ace of crops.jpg",
-        upright: "Seize a breakthrough of mental clarity, truth, and sharp new ideas.",
-        reversed: "Clear away brain fog, confusion, and miscommunication before acting."
-      },
-      {
-        name: "Two of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Two of Crops Card-2.jpg",
-        upright: "Face a difficult stalemate where you must weigh two choices carefully.",
-        reversed: "Break free from indecision, overwhelm, or avoiding an obvious truth."
-      },
-      {
-        name: "Three of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Three of Crops on Crimson Velvet-3.jpg",
-        upright: "Process heartbreak, grief, and painful emotional truths.",
-        reversed: "Begin healing from sorrow, forgiveness, and letting go of past pain."
-      },
-      {
-        name: "Four of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Four of Crops-1.jpg",
-        upright: "Step back to rest, recover, and recharge your mind.",
-        reversed: "Avoid burnout by refusing to push through exhaustion without a break."
-      },
-      {
-        name: "Five of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Five of Crops-4.jpg",
-        upright: "Recognize a hollow victory where winning costs peace or trust.",
-        reversed: "Move past lingering resentment and choose reconciliation over fighting."
-      },
-      {
-        name: "Six of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Silver Art Deco Six of Crops-8.jpg",
-        upright: "Transition away from turbulent times toward calmer waters.",
-        reversed: "Let go of emotional baggage that keeps you stuck in rough waters."
-      },
-      {
-        name: "Seven of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Seven of Crops-5.jpg",
-        upright: "Watch for strategy, secrecy, or someone trying to get away with something.",
-        reversed: "Come clean, drop deceptive habits, or rethink a flawed plan."
-      },
-      {
-        name: "Eight of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Eight of Crops Card-6.jpg",
-        upright: "Realize that fear and limiting beliefs are trapping you more than reality.",
-        reversed: "Reclaim your power and release self-imposed mental restrictions."
-      },
-      {
-        name: "Nine of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Nine of Crops Art Deco Card-7.jpg",
-        upright: "Confront anxiety, overthinking, and worries that keep you up at night.",
-        reversed: "Find relief as overwhelming fear and catastrophic thinking start to fade."
-      },
-      {
-        name: "Ten of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Radial Implement Fan.jpg",
-        upright: "Accept a painful ending or rock bottom so a fresh dawn can begin.",
-        reversed: "Slowly recover from a harsh setback and resist repeating old pain."
-      },
-      {
-        name: "Page of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Page of Crops with Braided Harvest.jpg",
-        upright: "Stay curious, ask sharp questions, and stay alert for new information.",
-        reversed: "Guard against gossip, scattered thoughts, and speaking before thinking."
-      },
-      {
-        name: "Knight of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Knight of Crops_ Three-Quarter Back View.jpg",
-        upright: "Charge forward quickly with bold ambition and direct action.",
-        reversed: "Slow down to avoid reckless haste, bluntness, or burnout."
-      },
-      {
-        name: "Queen of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Art Deco Queen of Crops Card.jpg",
-        upright: "Lead with sharp intellect, clear boundaries, and unbiased honesty.",
-        reversed: "Soften overly cold, cynical, or harsh judgment toward yourself and others."
-      },
-      {
-        name: "King of Crops",
-        suit: "Crops (Swords)",
-        image: "Tarot/Crops/Crimson Executive King of Crops.jpg",
-        upright: "Use logic, authority, and fair-minded judgment to make sound decisions.",
-        reversed: "Avoid misusing intellect to manipulate, control, or act ruthlessly."
-      },
-
-      // KEYS - WANDS (14)
-      {
-        name: "Ace of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Amethyst Ace of Keys-4.jpg",
-        upright: "Grab a spark of fresh inspiration, energy, and bold new potential.",
-        reversed: "Clear away creative blocks, delays, and lack of direction before starting."
-      },
-      {
-        name: "Two of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Two of Keys-8.jpg",
-        upright: "Plan your next big move and look beyond your comfort zone.",
-        reversed: "Overcome fear of the unknown or poor planning that keeps you stuck."
-      },
-      {
-        name: "Three of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Three of Keys_ Heart, Amethyst, Daisy-6.jpg",
-        upright: "Watch your early efforts expand as new opportunities appear on the horizon.",
-        reversed: "Reassess frustrating delays, setbacks, or playing things too small."
-      },
-      {
-        name: "Four of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Four of Keys-3.jpg",
-        upright: "Celebrate a joyful milestone, stability, and a sense of belonging.",
-        reversed: "Address minor tension, instability, or feeling disconnected from your community."
-      },
-      {
-        name: "Five of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Five of Keys-7.jpg",
-        upright: "Navigate healthy competition, clashing egos, and scattered energy.",
-        reversed: "Step back from pointless conflict, inner tension, or avoided disagreements."
-      },
-      {
-        name: "Six of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Six of Keys-5.jpg",
-        upright: "Enjoy hard-earned victory, public recognition, and growing confidence.",
-        reversed: "Recover from bruised pride, lack of recognition, or self-doubt after a setback."
-      },
-      {
-        name: "Seven of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Seven of Keys_ Ornate Keys on Velvet-2.jpg",
-        upright: "Stand your ground and defend your position against challenges.",
-        reversed: "Avoid giving up too easily or exhausting yourself fighting every battle."
-      },
-      {
-        name: "Eight of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Eight Silver Keys on a Hoop-9.jpg",
-        upright: "Ride a wave of rapid momentum, swift news, and fast progress.",
-        reversed: "Slow down to handle miscommunication, delays, or scattered energy."
-      },
-      {
-        name: "Nine of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Nine of Keys with Amethyst.jpg",
-        upright: "Draw on your resilience to push through the final stretch despite fatigue.",
-        reversed: "Drop defensive paranoia and recognize when stubbornness is draining you."
-      },
-      {
-        name: "Ten of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Violet Queens Ten Keys.jpg",
-        upright: "Acknowledge heavy responsibilities and delegating before burnout hits.",
-        reversed: "Put down unnecessary burdens and stop carrying everything alone."
-      },
-      {
-        name: "Page of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Page of Keys in Violet Parlor.jpg",
-        upright: "Explore exciting new ideas with enthusiasm, curiosity, and a playful spirit.",
-        reversed: "Focus scattered energy, impatience, or half-finished creative impulses."
-      },
-      {
-        name: "Knight of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/The Knights Locked Cabinet.jpg",
-        upright: "Chase your passions with fearless energy, charm, and bold action.",
-        reversed: "Curb impulsiveness, restlessness, and jumping into projects without follow-through."
-      },
-      {
-        name: "Queen of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/Queen of Keys with Amethyst Key.jpg",
-        upright: "Radiate confidence, warmth, magnetism, and fearless independence.",
-        reversed: "Reclaim dimmed self-esteem or cool down jealousy and demanding behavior."
-      },
-      {
-        name: "King of Keys",
-        suit: "Keys (Wands)",
-        image: "Tarot/Keys/King of Keys Turns the Brass Lock.jpg",
-        upright: "Lead with bold vision, charisma, and decisive entrepreneurial energy.",
-        reversed: "Temper arrogance, impulsiveness, or overbearing leadership."
-      },
-
-      // PANTIES - PENTACLES (14)
-      {
-        name: "Ace of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Ace Card with Inverted A.jpg",
-        upright: "Seize a promising seed of financial, career, or physical opportunity.",
-        reversed: "Watch for missed chances, poor planning, or delays in material growth."
-      },
-      {
-        name: "Two of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Two of Panties_ Emerald Elegance.jpg",
-        upright: "Juggle competing priorities, money, and time with adaptable balance.",
-        reversed: "Drop unnecessary commitments before overextension throws you off balance."
-      },
-      {
-        name: "Three of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Three of Panties Tarot Card.jpg",
-        upright: "Build lasting quality through teamwork, shared skills, and steady craftsmanship.",
-        reversed: "Resolve miscommunication, lack of effort, or friction within a group project."
-      },
-      {
-        name: "Four of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Four of Panties Card.jpg",
-        upright: "Hold tightly to your resources, security, and hard-earned stability.",
-        reversed: "Loosen a fearful grip on money or control so healthy flow can return."
-      },
-      {
-        name: "Five of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Five of Panties Tarot Card.jpg",
-        upright: "Weather financial hardship or isolation by reaching out for available support.",
-        reversed: "Recover from scarcity, rebuild stability, and welcome help back in."
-      },
-      {
-        name: "Six of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Six of Panties_ Emerald Elegance.jpg",
-        upright: "Practice generous giving, fair exchange, and balanced support.",
-        reversed: "Watch out for one-sided generosity, strings attached, or unpaid debts."
-      },
-      {
-        name: "Seven of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Seven of Panties Emerald Card.jpg",
-        upright: "Pause patiently to evaluate your long-term progress and tend your investments.",
-        reversed: "Reassess wasted effort, impatience, or work that yields little return."
-      },
-      {
-        name: "Eight of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Eight of Panties with inverted lower eight-2.jpg",
-        upright: "Dedicate yourself to focused practice, skill-building, and steady hard work.",
-        reversed: "Guard against perfectionism, cut corners, or repetitive busywork."
-      },
-      {
-        name: "Nine of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Nine of Panties with Inverted Six-3.jpg",
-        upright: "Enjoy self-sufficient luxury, financial independence, and earned comfort.",
-        reversed: "Check overspending, financial dependence, or tying your self-worth to status."
-      },
-      {
-        name: "Ten of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Ten of Panties card-1.jpg",
-        upright: "Celebrate lasting wealth, family legacy, and rock-solid long-term security.",
-        reversed: "Address family money disputes, unstable foundations, or short-sighted financial risks."
-      },
-      {
-        name: "Page of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Art Deco Page of Panties-1.jpg",
-        upright: "Approach new skills, studies, or practical goals with grounded curiosity.",
-        reversed: "Overcome procrastination, lack of focus, or short-term thinking in your plans."
-      },
-      {
-        name: "Knight of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Art Deco Knight Card-2.jpg",
-        upright: "Move steadily toward your goals with patience, reliability, and strong routine.",
-        reversed: "Shake off stubbornness, boredom, or getting stuck in a rigid rut."
-      },
-      {
-        name: "Queen of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/Emerald Court Queen Card.jpg",
-        upright: "Nurture practical abundance, cozy stability, and down-to-earth care.",
-        reversed: "Rebalance self-care when workaholism or smothering others drains your energy."
-      },
-      {
-        name: "King of Panties",
-        suit: "Panties (Pentacles)",
-        image: "Tarot/Panties/King of Panties with Silver Emblem.jpg",
-        upright: "Lead with material mastery, steady discipline, and dependable prosperity.",
-        reversed: "Curb greed, stubborn materialism, or neglecting personal life for wealth."
-      },
-
-      // BOWLS - CUPS (14)
-      {
-        name: "Ace of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Ace of Bowls with Twin Medallions-5.jpg",
-        upright: "Open your heart to new love, deep emotional renewal, and overflowing compassion.",
-        reversed: "Heal emotional blocks, repressed feelings, or emptiness before pouring into others."
-      },
-      {
-        name: "Two of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Two of Bowls.jpg",
-        upright: "Celebrate mutual attraction, balanced partnership, and genuine emotional connection.",
-        reversed: "Address disharmony, miscommunication, or an imbalance of give-and-take in a bond."
-      },
-      {
-        name: "Three of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Three of Bowls in a Sudsy Sink.jpg",
-        upright: "Enjoy friendship, shared joy, community support, and lively celebration.",
-        reversed: "Guard against gossip, overindulgence, or feeling left out of the group."
-      },
-      {
-        name: "Four of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Four of Bowls at the Sink.jpg",
-        upright: "Notice where apathy or daydreaming makes you overlook a good offer right in front of you.",
-        reversed: "Shake off stagnation, awaken to fresh possibilities, and engage with life again."
-      },
-      {
-        name: "Five of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Five of Bowls, blue and silver.jpg",
-        upright: "Mourn what was lost, then turn around to see the emotional support still standing.",
-        reversed: "Accept grief, forgive yourself, and move forward from lingering regret."
-      },
-      {
-        name: "Six of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Cobalt Six of Bowls Card-6.jpg",
-        upright: "Reconnect with sweet nostalgia, childhood memories, and simple kindness.",
-        reversed: "Stop living in the past and release idealized memories holding you back."
-      },
-      {
-        name: "Seven of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Seven of Bowls with cobalt medallions-3.jpg",
-        upright: "Sort through tempting illusions, daydreams, and scattered choices to find what is real.",
-        reversed: "Cut through fantasy, make a grounded decision, and face reality clearly."
-      },
-      {
-        name: "Eight of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Eight of Bowls Tarot Card-1.jpg",
-        upright: "Walk away from something emotionally unfulfilling to search for deeper meaning.",
-        reversed: "Stop drifting aimlessly or staying out of fear when you know it is time to leave."
-      },
-      {
-        name: "Nine of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Silver Nine and Cobalt Medallions-2.jpg",
-        upright: "Savor emotional fulfillment, gratitude, and a well-earned wish coming true.",
-        reversed: "Look beyond surface indulgence or smugness to find genuine inner satisfaction."
-      },
-      {
-        name: "Ten of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Cobalt Ten of Bowls card-4.jpg",
-        upright: "Bask in lasting happiness, emotional harmony, and loving family or community bonds.",
-        reversed: "Mend broken communication, unrealistic expectations, or tension at home."
-      },
-      {
-        name: "Page of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Page of Bowls_ M&R Maid Fantasy.jpg",
-        upright: "Welcome sweet emotional messages, gentle curiosity, and creative inspiration.",
-        reversed: "Guard against emotional immaturity, moodiness, or escaping into daydreams."
-      },
-      {
-        name: "Knight of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Powder blue Knight of Bowls.jpg",
-        upright: "Follow your heart with romantic charm, idealism, and graceful action.",
-        reversed: "Watch out for mood swings, unrealistic promises, or sweeping problems under the rug."
-      },
-      {
-        name: "Queen of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/Queen of Bowls_ M&R Executive Elegance.jpg",
-        upright: "Lead with deep empathy, calm intuition, and nurturing emotional wisdom.",
-        reversed: "Set healthy boundaries so sensitivity does not turn into overwhelm or codependency."
-      },
-      {
-        name: "King of Bowls",
-        suit: "Bowls (Cups)",
-        image: "Tarot/Bowls/King of Bowls_ Blue Authority.jpg",
-        upright: "Balance deep feelings with emotional maturity, diplomacy, and calm control.",
-        reversed: "Address emotional manipulation, coldness, or bottled-up feelings spilling over."
-      }
-    ];
-
+    let cardBack = "Tarot/Maroon-Back.jpg";
+    let deck = [];
     let isDeckView = false;
+
+    // Fetch deck.json with a cache-busting timestamp so GitHub edits load immediately
+    async function loadDeck() {
+      const banner = document.getElementById("statusBanner");
+      try {
+        const response = await fetch(`deck.json?v=${Date.now()}`);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        cardBack = data.cardBack || cardBack;
+        deck = data.cards || [];
+
+        if (!deck.length) {
+          throw new Error("No cards found in deck.json");
+        }
+
+        banner.style.display = "none";
+        document.querySelectorAll(".controls button").forEach(btn => btn.disabled = false);
+        renderDeckGrid();
+      } catch (err) {
+        banner.innerHTML = `
+          <strong>Unable to load <code>deck.json</code></strong> (${err.message}).<br>
+          Make sure <code>deck.json</code> is in the same folder as <code>index.html</code> and served over HTTP/HTTPS (such as GitHub Pages).
+        `;
+      }
+    }
 
     function shuffleDeck(array) {
       const copy = [...array];
@@ -869,6 +364,7 @@
     }
 
     function drawSpread(positions) {
+      if (!deck.length) return;
       if (isDeckView) {
         toggleDeckView(false);
       }
@@ -901,7 +397,8 @@
         suitLabel.textContent = "";
 
         const descLabel = document.createElement("div");
-        descLabel.className = "card-description";
+        descLabel.className = "card-desc";
+        descLabel.textContent = isReversed ? card.reversed : card.upright;
 
         img.revealCard = () => {
           if (img.dataset.revealed === "false") {
@@ -910,8 +407,7 @@
             if (isReversed) img.classList.add("reversed");
             nameLabel.textContent = card.name + (isReversed ? " (Reversed)" : "");
             suitLabel.textContent = card.suit;
-            descLabel.textContent = isReversed ? card.reversed : card.upright;
-            descLabel.style.display = "block";
+            descLabel.classList.add("visible");
             img.dataset.revealed = "true";
           }
         };
@@ -998,7 +494,7 @@
       }
     }
 
-    renderDeckGrid();
+    loadDeck();
   </script>
 </body>
 </html>
